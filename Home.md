@@ -32,6 +32,13 @@ struct CommandCallback {
 using Cb = CommandCallback;
 ```
 
+### Library API
+
+#### `bool apiSupportsVersion(uint version)`
+#### `int apiSetVersion(uint version)`
+#### `bool supportsFeature(uint featureCode)`
+
+
 ### Connect/disconnect
 
 #### `void connect()`
@@ -62,13 +69,6 @@ using Cb = CommandCallback;
 #### `void pomWriteCv(uint16_t addr, uint16_t cv, uint8_t value, Cb ok, Cb err)`
 
 
-### Version
-
-#### `bool apiSupportsVersion(uint version)`
-#### `int apiSetVersion(uint version)`
-#### `bool supportsFeature(uint featureCode)`
-
-
 ### Event binders
 
 #### `void bindBefeoreOpen(TrkStdNotifyEv)`
@@ -77,3 +77,8 @@ using Cb = CommandCallback;
 #### `void bindAfterClose(TrkStdNotifyEv)`
 #### `void bindOnTrackStatusChange(TrkStatusChangedEv)`
 #### `void bindOnLog(TrkStatusLogEv)`
+
+
+### GUI
+
+#### `void showConfigDialog()`
