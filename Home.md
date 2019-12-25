@@ -10,11 +10,23 @@ generalized by name *trakce*.
 
 ## Errors
 
-
+```
+TRK_UNSUPPORTED_API_VERSION = 4000;
+```
 
 ## API functions
 
 ```
+enum class LogLevel {
+	None = 0,
+	Error = 1,
+	Warning = 2,
+	Info = 3,
+	Commands = 4,
+	RawData = 5,
+	Debug = 6,
+};
+
 enum class TrkStatus {
 	Unknown,
 	Off,
@@ -37,22 +49,66 @@ struct LocoInfo {
 	uint32_t functions;
 };
 
-using AcquiredCallback = void(*)(void *sender, LocoInfo);
+using TrkAcquiredCallback = void(*)(void *sender, LocoInfo);
+
+using TrkStdNotifyEv = void(*)(void *sender);
+using TrkStatusChangedEv = void(*)(void *sender, TrkStatus);
+using TrkLogEv = void(*)(void *sender, LogLevel, char *msg);
+using TrkLocoEv = void(*)(void *sender, uint16_t addr);
 
 using Cb = CommandCallback;
 ```
 
 ### Library API
 
-#### `bool apiSupportsVersion(uint version)`
-#### `int apiSetVersion(uint version)`
-#### `bool supportsFeature(uint featureCode)`
+API version is unsigned int with LSB meaning the major version and second LSB
+meaning minor version. The rest of bytes is 0.
 
+Library may support multiple version of API and caller may support multiple
+version of API too. It is caller's responsibility to choose which version of
+API to use. Caller determines which versions of API library supports by
+calling `apiSupportsVersion` functions. When it chooses API version, it should
+call `apiSetVersion` so the library knows the intended version of API too.
+These functions should be the first functions caller calls in the library.
+
+#### `bool apiSupportsVersion(uint version)`
+
+ * Asks library if it supports API version `version`.
+
+#### `int apiSetVersion(uint version)`
+
+ * Sets the API version.
+ * Should be called at least once at the beginning.
+ * Returns 0 on success.
+ * Returns `TRK_UNSUPPORTED_API_VERSION` when tried to set unsupported API
+   version.
+
+#### `uint features()`
+
+ * Returns bitmask of features that library supports.
+ * Current list of features: empty.
 
 ### Connect/disconnect
 
-#### `void connect()`
-#### `void disconnect()`
+#### `int connect()`
+
+ * Connects to XpressNET.
+ * Interface name is the responsibility of library (it stores it & allows
+   user to change it).
+ * Calls `beforeOpen` and `afterOpen` events.
+ * Returns 0 by default.
+ * Returns `TRK_ALREADY_OPENNED` when device is already opened.
+ * Returns `TRK_CANNOT_OPEN_PORT` whet device open was unsuccessful.
+
+#### `int disconnect()`
+
+ * Disconnects from XpressNET.
+ * Calls `beforeClose` and `afterClose` events.
+ * `afterClose` event is guranteed to be called (we always manage to close
+   the device somehow).
+ * Returns 0 by default.
+ * Returns `TRK_NOT_OPENED` when device not opened.
+
 #### `bool connected()`
 
 
@@ -70,7 +126,7 @@ using Cb = CommandCallback;
 
 ### Locomotive acquire/release
 
-#### `void locoAcquire(uint16_t addr, AcquiredCallback, Cb err)`
+#### `void locoAcquire(uint16_t addr, TrkAcquiredCallback, Cb err)`
 #### `void locoRelease(uint16_t addr, Cb ok)`
 
 
@@ -83,12 +139,19 @@ using Cb = CommandCallback;
 
 #### `void bindBefeoreOpen(TrkStdNotifyEv)`
 #### `void bindAfterOpen(TrkStdNotifyEv)`
-#### `void bindBefeoreClose(TrkStdNotifyEv)`
+#### `void bindBeforeClose(TrkStdNotifyEv)`
 #### `void bindAfterClose(TrkStdNotifyEv)`
 #### `void bindOnTrackStatusChange(TrkStatusChangedEv)`
-#### `void bindOnLog(TrkStatusLogEv)`
+#### `void bindOnLog(TrkLogEv)`
+#### `void bindOnLocoStolen(TrkLocoEv)`
 
 
 ### GUI
 
 #### `void showConfigDialog()`
+
+## Changelog
+
+### v1.0
+
+ * Initial version
