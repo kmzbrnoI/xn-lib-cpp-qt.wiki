@@ -29,6 +29,16 @@ struct CommandCallback {
 	void *const data;
 };
 
+struct LocoInfo {
+	uint16_t addr;
+	bool direction;
+	uint8_t speed;
+	uint8_t maxSpeed;
+	uint32_t functions;
+};
+
+using AcquiredCallback = void(*)(void *sender, LocoInfo);
+
 using Cb = CommandCallback;
 ```
 
@@ -60,8 +70,8 @@ using Cb = CommandCallback;
 
 ### Locomotive acquire/release
 
-#### `void locoAcquire(uint16_t addr)`
-#### `void locoRelease(uint16_t addr)`
+#### `void locoAcquire(uint16_t addr, AcquiredCallback, Cb err)`
+#### `void locoRelease(uint16_t addr, Cb ok)`
 
 
 ## POM
