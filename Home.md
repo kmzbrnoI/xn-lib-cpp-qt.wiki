@@ -121,7 +121,7 @@ These functions should be the first functions caller calls in the library.
 #### `void locoEmergencyStop(uint16_t addr, Cb ok, Cb err)`
 
 #### `void locoSetSpeed(uint16_t addr, int speed, int dir, Cb ok, Cb err)`
-#### `void locoSetFunc(uint16_t addr, uint8_t function, bool state, Cb ok, Cb err)`
+#### `void locoSetFunc(uint16_t addr, uint32_t funcMask, uint32_t funcState, Cb ok, Cb err)`
 
 
 ### Locomotive acquire/release
