@@ -54,10 +54,10 @@ struct LocoInfo {
 
 using TrkAcquiredCallback = void(*)(const void *sender, LocoInfo);
 
-using TrkStdNotifyEv = void(*)(const void *sender);
-using TrkStatusChangedEv = void(*)(const void *sender, int trkStatus);
-using TrkLogEv = void(*)(const void *sender, int logLevel, const char *msg);
-using TrkLocoEv = void(*)(const void *sender, uint16_t addr);
+using TrkStdNotifyEv = void(*)(const void *sender, void *data);
+using TrkStatusChangedEv = void(*)(const void *sender, void *data, int trkStatus);
+using TrkLogEv = void(*)(const void *sender, void *data, int logLevel, const char *msg);
+using TrkLocoEv = void(*)(const void *sender, void *data, uint16_t addr);
 
 using Cb = CommandCallback;
 ```
