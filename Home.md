@@ -117,8 +117,8 @@ These functions should be the first functions caller calls in the library.
 
 ### Locomotive control
 
-#### `TrkStatus trackStatus()`
-#### `void setTrackStatus(TrkStatus, Cb ok, Cb err)`
+#### `unsigned int trackStatus()`
+#### `void setTrackStatus(unsigned int trkStatus, Cb ok, Cb err)`
 
 #### `void emergencyStop(Cb ok, Cb err)`
 #### `void locoEmergencyStop(uint16_t addr, Cb ok, Cb err)`
