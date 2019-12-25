@@ -11,6 +11,9 @@ generalized by name *trakce*.
 ## Errors
 
 ```
+TRK_ALREADY_OPENNED = 2001;
+TRK_CANNOT_OPEN_PORT = 2002;
+TRK_NOT_OPENED = 2011;
 TRK_UNSUPPORTED_API_VERSION = 4000;
 ```
 
