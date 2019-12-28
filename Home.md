@@ -141,7 +141,7 @@ These functions should be the first functions caller calls in the library.
 
 ### Event binders
 
-#### `void bindBefeoreOpen(TrkStdNotifyEv)`
+#### `void bindBeforeOpen(TrkStdNotifyEv)`
 #### `void bindAfterOpen(TrkStdNotifyEv)`
 #### `void bindBeforeClose(TrkStdNotifyEv)`
 #### `void bindAfterClose(TrkStdNotifyEv)`
