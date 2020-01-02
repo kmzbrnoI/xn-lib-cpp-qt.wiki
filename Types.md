@@ -14,10 +14,10 @@ enum class LogLevel {
 
 ```cpp
 enum class TrkStatus {
-	Unknown,
-	Off,
-	On,
-	Programming,
+	Unknown = 0,
+	Off = 1,
+	On = 2,
+	Programming = 3,
 };
 ```
 
@@ -30,6 +30,7 @@ struct CommandCallback {
 	CommandCallbackFunc const func;
 	void *const data;
 };
+using Cb = CommandCallback;
 ```
 
 ```cpp
@@ -49,5 +50,4 @@ using TrkStdNotifyEv = void(*)(const void *sender, void *data);
 using TrkStatusChangedEv = void(*)(const void *sender, void *data, int trkStatus);
 using TrkLogEv = void(*)(const void *sender, void *data, int logLevel, const char *msg);
 using TrkLocoEv = void(*)(const void *sender, void *data, uint16_t addr);
-using Cb = CommandCallback;
 ```
