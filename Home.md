@@ -1,71 +1,28 @@
-# XpressNET library Wiki
+# XpressNET dynamic-library API
 
-This wiki describes API is implemented by XpressNET library via public functions.
-This allows XpressNET library to be used as `.dll` or `.so` dynamically.
-This feature is used by [hJOPserver](https://hjop.kmz-brno.cz/hJOPserver).
+This wiki describes API served by XpressNET dynamic-linked library.
+This API is used e.g. by [hJOPserver](https://hjop.kmz-brno.cz/hJOPserver).
 
-This file describes XN library API, however, this API is designed to be used
-with any system supporting locomotive control (e.g. LocoNET). This is
-generalized by name *trakce*.
+This file describes XpressNET library API, however, the API is not for
+XpressNET library only. It is (hopefully) designed general enough to be used
+with any system supporting locomotive control (e.g. LocoNET).
 
-## Errors
+## [API error codes](Error-codes)
 
-```
-TRK_ALREADY_OPENNED = 2001;
-TRK_CANNOT_OPEN_PORT = 2002;
-TRK_NOT_OPENED = 2011;
-TRK_UNSUPPORTED_API_VERSION = 4000;
-```
+## [API types](Types)
 
 ## API functions
 
-```
-enum class LogLevel {
-	None = 0,
-	Error = 1,
-	Warning = 2,
-	Info = 3,
-	Commands = 4,
-	RawData = 5,
-	Debug = 6,
-};
+`ok` and `err` contain references to callback functions. This library
+guarantees exactly 1 of the callbacks to be always called. Functions taking
+`err` as an argument never return value. When error happens in a time of
+calling, `err` event in called.
 
-enum class TrkStatus {
-	Unknown,
-	Off,
-	On,
-	Programming,
-};
+All functions never raise any exceptions.
 
-using CommandCallbackFunc = void(*)(void *sender, void *data);
+### Version
 
-struct CommandCallback {
-	CommandCallbackFunc const func;
-	void *const data;
-};
-
-struct LocoInfo {
-	uint16_t addr;
-	bool direction;
-	uint8_t speed;
-	uint8_t maxSpeed;
-	uint32_t functions;
-	bool usedByAnother;
-};
-
-using TrkAcquiredCallback = void(*)(const void *sender, LocoInfo);
-
-using TrkStdNotifyEv = void(*)(const void *sender, void *data);
-using TrkStatusChangedEv = void(*)(const void *sender, void *data, int trkStatus);
-using TrkLogEv = void(*)(const void *sender, void *data, int logLevel, const char *msg);
-using TrkLocoEv = void(*)(const void *sender, void *data, uint16_t addr);
-
-using Cb = CommandCallback;
-```
-
-### Library API
-
-API version is unsigned int with LSB meaning the major version and second LSB
+API version is `unsigned int` with LSB meaning the major version and second LSB
 meaning minor version. The rest of bytes is 0.
 
 Library may support multiple version of API and caller may support multiple
@@ -115,6 +72,7 @@ These functions should be the first functions caller calls in the library.
 
 #### `bool connected()`
 
+ * Returns if library is connected to the command station (COM port opened),
 
 ### Locomotive control
 

@@ -1,0 +1,53 @@
+# Types
+
+```cpp
+enum class LogLevel {
+	None = 0,
+	Error = 1,
+	Warning = 2,
+	Info = 3,
+	Commands = 4,
+	RawData = 5,
+	Debug = 6,
+};
+```
+
+```cpp
+enum class TrkStatus {
+	Unknown,
+	Off,
+	On,
+	Programming,
+};
+```
+
+```cpp
+using CommandCallbackFunc = void(*)(void *sender, void *data);
+```
+
+```cpp
+struct CommandCallback {
+	CommandCallbackFunc const func;
+	void *const data;
+};
+```
+
+```cpp
+struct LocoInfo {
+	uint16_t addr;
+	bool direction;
+	uint8_t speed;
+	uint8_t maxSpeed;
+	uint32_t functions;
+	bool usedByAnother;
+};
+```
+
+```cpp
+using TrkAcquiredCallback = void(*)(const void *sender, LocoInfo);
+using TrkStdNotifyEv = void(*)(const void *sender, void *data);
+using TrkStatusChangedEv = void(*)(const void *sender, void *data, int trkStatus);
+using TrkLogEv = void(*)(const void *sender, void *data, int logLevel, const char *msg);
+using TrkLocoEv = void(*)(const void *sender, void *data, uint16_t addr);
+using Cb = CommandCallback;
+```
