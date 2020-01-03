@@ -74,10 +74,12 @@ These functions should be the first functions caller calls in the library.
 
  * Returns if library is connected to the command station (COM port opened),
 
-### Locomotive control
+### Track status
 
 #### `unsigned int trackStatus()`
 #### `void setTrackStatus(unsigned int trkStatus, Cb ok, Cb err)`
+
+### Locomotive control
 
 #### `void emergencyStop(Cb ok, Cb err)`
 #### `void locoEmergencyStop(uint16_t addr, Cb ok, Cb err)`
@@ -92,7 +94,7 @@ These functions should be the first functions caller calls in the library.
 #### `void locoRelease(uint16_t addr, Cb ok)`
 
 
-## POM
+### POM
 
 #### `void pomWriteCv(uint16_t addr, uint16_t cv, uint8_t value, Cb ok, Cb err)`
 
