@@ -7,6 +7,9 @@ This file describes XpressNET library API, however, the API is not for
 XpressNET library only. It is (hopefully) designed general enough to be used
 with any system supporting locomotive control (e.g. LocoNET).
 
+Every `char16_t*` is a pointer to null-terminated UTF-16 string. All strings are
+in UTF-16.
+
 ## [API error codes](Error-codes)
 
 ## [API types](Types)
@@ -48,6 +51,31 @@ These functions should be the first functions caller calls in the library.
 
  * Returns bitmask of features that library supports.
  * Current list of features: empty.
+
+### Configuration files
+
+#### `int loadConfig(char16_t *filename)`
+
+ * Loads library configuration from file `filename`.
+ * This function could only be called when device is *closed*.
+ * Returns 0 by default.
+ * Returns `TRK_FILE_CANNOT_ACCESS` when cannot access configuration file.
+ * Returns `TRK_FILE_DEVICE_OPENED` when trying to load configuration with
+   connected command station.
+ * Old configuration is kept if cannot access file.
+ * Filename `filename` is used for future saving of config.
+ * **Caller is recommended to call this function right after API version
+   determination.**
+ * On start, library can load default config from from its working path, however
+   in most cases there would be no config file. The responsibility for loading
+   config file at startup is mainly on caller.
+
+#### `int saveConfig(char16_t *filename)`
+
+ * Saves current library configuration to file `filename`
+ * Returns 0 by default.
+ * Returns `TRK_FILE_CANNOT_ACCESS` when cannot save configuration file.
+ * This function could be called at any time.
 
 ### Connect/disconnect
 
