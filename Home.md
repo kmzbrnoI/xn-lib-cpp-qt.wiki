@@ -136,6 +136,7 @@ These functions should be the first functions caller calls in the library.
 #### `void bindOnTrackStatusChange(TrkStatusChangedEv)`
 #### `void bindOnLog(TrkLogEv)`
 #### `void bindOnLocoStolen(TrkLocoEv)`
+#### `void bindOnOpenError(TrkMsgEv)`
 
 
 ### GUI
@@ -147,3 +148,7 @@ These functions should be the first functions caller calls in the library.
 ### v1.0
 
  * Initial version
+
+### v1.1
+
+ * Add `bindOnOpenError` function & `OnOpenError` event.
