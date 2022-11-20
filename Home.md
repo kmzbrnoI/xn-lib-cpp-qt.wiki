@@ -139,7 +139,7 @@ These functions should be the first functions caller calls in the library.
 #### `void bindOnOpenError(TrkMsgEv)`
 
  * `OnOpenError` event is called when there was a problem opening the device.
- * After the `OnOpenError` is called, `AfetrClose` is always called.
+ * After the `OnOpenError` is called, `AfterClose` is always called.
 
 
 ### GUI
