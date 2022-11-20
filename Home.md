@@ -138,6 +138,9 @@ These functions should be the first functions caller calls in the library.
 #### `void bindOnLocoStolen(TrkLocoEv)`
 #### `void bindOnOpenError(TrkMsgEv)`
 
+ * `OnOpenError` event is called when there was a problem opening the device.
+ * After the `OnOpenError` is called, `AfetrClose` is always called.
+
 
 ### GUI
 
