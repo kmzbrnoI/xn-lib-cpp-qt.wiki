@@ -50,5 +50,5 @@ using TrkStdNotifyEv = void(*)(const void *sender, void *data);
 using TrkStatusChangedEv = void(*)(const void *sender, void *data, int trkStatus);
 using TrkLogEv = void(*)(const void *sender, void *data, int logLevel, const char16_t *msg);
 using TrkLocoEv = void(*)(const void *sender, void *data, uint16_t addr);
-using TrkMsgEv = void(*)(const void *sender, const char16_t *msg);
+using TrkMsgEv = void(*)(const void *sender, void *data, const char16_t *msg);
 ```
